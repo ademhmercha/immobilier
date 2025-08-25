@@ -1,0 +1,18 @@
+{
+  "json.schemaDownload.enable": false,
+  "json.schemas": [],
+  "css.customData": [".vscode/tailwind.json"],
+  "css.lint.unknownAtRules": "ignore",
+  "tailwindCSS.validate": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["@apply\\s+([^;\\s]*)", ""],
+    ["@theme\\s+([^;\\s]*)", ""],
+    ["@custom-variant\\s+([^;\\s]*)", ""]
+  ]
+}
