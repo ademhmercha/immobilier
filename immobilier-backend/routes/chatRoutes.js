@@ -4,7 +4,7 @@ const multer = require('multer');
 const path = require('path');
 
 const chatController = require('../controllers/chatController');
-const authenticate = require('../middleware/authMiddleware');
+const { protect } = require('../middleware/authMiddleware');
 
 // Configuration Multer pour stocker les fichiers
 const storage = multer.diskStorage({
@@ -21,15 +21,15 @@ const upload = multer({ storage });
 // Routes utilisant le controller
 
 // Liste des utilisateurs (sauf l'utilisateur connecté)
-router.get('/users', authenticate, chatController.getUsers);
+router.get('/users', protect, chatController.getUsers);
 
 // Envoyer un message (texte + image + audio)
-router.post('/messages', authenticate, upload.fields([
+router.post('/messages', protect, upload.fields([
   { name: 'image', maxCount: 1 },
   { name: 'audio', maxCount: 1 }
 ]), chatController.sendMessage);
 
 // Récupérer les messages entre l'utilisateur connecté et un autre utilisateur
-router.get('/messages/:userId', authenticate, chatController.getMessages);
+router.get('/messages/:userId', protect, chatController.getMessages);
 
 module.exports = router;

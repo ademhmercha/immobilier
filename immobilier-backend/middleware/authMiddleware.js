@@ -1,11 +1,17 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-const authMiddleware = async (req, res, next) => {
+const protect = async (req, res, next) => {
   try {
+    console.log('=== Middleware protect appelé ===');
+    console.log('URL:', req.originalUrl);
+    console.log('Méthode:', req.method);
+    
     const token = req.header("Authorization")?.replace("Bearer ", "");
+    console.log('Token reçu:', token ? 'Présent' : 'Manquant');
     
     if (!token) {
+      console.log('Erreur: Token manquant');
       return res.status(401).json({ message: "Accès refusé. Token manquant." });
     }
 
@@ -16,6 +22,10 @@ const authMiddleware = async (req, res, next) => {
       return res.status(401).json({ message: "Token invalide. Utilisateur introuvable." });
     }
 
+    if (user.isBanned) {
+      return res.status(403).json({ message: "Compte banni. Accès refusé." });
+    }
+
     req.user = user;
     next();
   } catch (error) {
@@ -24,5 +34,8 @@ const authMiddleware = async (req, res, next) => {
   }
 };
 
-module.exports = authMiddleware;
+module.exports = {
+  protect,
+  authMiddleware: protect // Pour la rétrocompatibilité
+};
 

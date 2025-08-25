@@ -9,7 +9,7 @@ const {
   modifierLocation,
   supprimerLocation
 } = require("../controllers/locationController");
-const authMiddleware = require("../middleware/authMiddleware");
+const { protect } = require("../middleware/authMiddleware");
 const isAdmin = require("../middleware/isAdmin");
 const isOwnerOrAdmin = require("../middleware/isOwnerOrAdmin");
 const upload = require("../middleware/upload");
@@ -23,15 +23,15 @@ router.get("/recherche", rechercherLocations);
 router.get("/:id", obtenirLocation);
 
 // Routes protégées (utilisateur connecté)
-router.post("/", authMiddleware, upload.array("images", 5), ajouterLocation);
-router.get("/user/mes-locations", authMiddleware, obtenirMesLocations);
+router.post("/", protect, upload.array("images", 5), ajouterLocation);
+router.get("/user/mes-locations", protect, obtenirMesLocations);
 
 // Routes admin
-router.get("/admin/all", authMiddleware, isAdmin, obtenirToutesLocations);
+router.get("/admin/all", protect, isAdmin, obtenirToutesLocations);
 
 // Routes propriétaire ou admin
-router.put("/:id", authMiddleware, isOwnerOrAdmin(Location), upload.array("images", 5), modifierLocation);
-router.delete("/:id", authMiddleware, isOwnerOrAdmin(Location), supprimerLocation);
+router.put("/:id", protect, isOwnerOrAdmin(Location), upload.array("images", 5), modifierLocation);
+router.delete("/:id", protect, isOwnerOrAdmin(Location), supprimerLocation);
 
 module.exports = router;
 

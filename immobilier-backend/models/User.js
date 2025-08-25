@@ -7,6 +7,14 @@ const userSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
+  resetPasswordToken: {
+    type: String,
+    default: null
+  },
+  resetPasswordExpires: {
+    type: Date,
+    default: null
+  },
   email: {
     type: String,
     required: true,
@@ -31,6 +39,10 @@ const userSchema = new mongoose.Schema({
   avatar: {
     type: String,
     default: null
+  },
+  isBanned: {
+    type: Boolean,
+    default: false
   }
 }, {
   timestamps: true
